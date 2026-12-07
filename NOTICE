@@ -1,0 +1,10 @@
+AurisPlayer
+Copyright (C) 2026 AurisPlayer Contributors
+Licensed under the GNU General Public License v3.0 (GPL-3.0). See LICENSE.
+
+This project incorporates code and design elements from:
+- PipePipe (https://github.com/InfinityLoop1308/PipePipe) — GPL-3.0
+- Auris (https://github.com/OreoMuncher45/Auris) — GPL-3.0
+- BitChord (https://github.com/kushagrasinghx/BitChord) — GPL-3.0
+- Convx Project (https://github.com/cosmictaserdev-creator/Convx) — GPL-3.0
+- Kyant0/backdrop (https://github.com/Kyant0/backdrop) — Apache-2.0

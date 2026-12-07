@@ -12,7 +12,7 @@
     <androidx.compose.ui.platform.ComposeView
         android:id="@+id/auris_mini_player_compose"
         android:layout_width="match_parent"
-        android:layout_height="@dimen/mini_player_height"
+        android:layout_height="68dp"
         android:layout_alignParentTop="true" />
 
     <ImageButton

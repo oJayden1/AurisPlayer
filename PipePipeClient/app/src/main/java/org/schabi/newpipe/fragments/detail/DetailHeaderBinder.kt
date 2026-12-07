@@ -305,7 +305,22 @@ class DetailHeaderBinder(
         PicassoHelper.loadScaledDownThumbnail(context, info.thumbnailUrl)
             .tag(PICASSO_VIDEO_DETAILS_TAG)
             .into(thumbnail.detailThumbnailImageView, object : Callback {
-                override fun onSuccess() = Unit
+                override fun onSuccess() {
+                    val bmp = (thumbnail.detailThumbnailImageView.drawable
+                            as? android.graphics.drawable.BitmapDrawable)?.bitmap ?: return
+                    androidx.palette.graphics.Palette.from(bmp)
+                        .maximumColorCount(16)
+                        .generate { palette ->
+                            val vibrant = palette?.getVibrantColor(0)?.takeIf { it != 0 }
+                                ?: palette?.getDominantColor(0)?.takeIf { it != 0 }
+                                ?: return@generate
+                            binding.tabLayout.setSelectedTabIndicatorColor(vibrant)
+                            binding.tabLayout.tabIconTint =
+                                android.content.res.ColorStateList.valueOf(vibrant)
+                            content.loadingProgressBar.indeterminateTintList =
+                                android.content.res.ColorStateList.valueOf(vibrant)
+                        }
+                }
 
                 override fun onError(e: Exception) {
                     onError(ErrorInfo(e, UserAction.LOAD_IMAGE, info.thumbnailUrl, info))

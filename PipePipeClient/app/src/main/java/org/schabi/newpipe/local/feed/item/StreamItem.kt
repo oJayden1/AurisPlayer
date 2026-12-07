@@ -89,10 +89,13 @@ data class StreamItem(
 
         if (stream.isPaid) {
             viewBinding.itemDurationView.setText(R.string.paid_video)
-            viewBinding.itemDurationView.setBackgroundColor(
-                ContextCompat.getColor(
-                    viewBinding.itemDurationView.context,
-                    R.color.paid_video_background_color
+            androidx.core.view.ViewCompat.setBackgroundTintList(
+                viewBinding.itemDurationView,
+                android.content.res.ColorStateList.valueOf(
+                    ContextCompat.getColor(
+                        viewBinding.itemDurationView.context,
+                        R.color.paid_video_background_color
+                    )
                 )
             )
             viewBinding.itemDurationView.visibility = View.VISIBLE
@@ -105,10 +108,13 @@ data class StreamItem(
             }
         } else if (stream.duration > 0) {
             viewBinding.itemDurationView.text = Localization.getDurationString(stream.duration)
-            viewBinding.itemDurationView.setBackgroundColor(
-                ContextCompat.getColor(
-                    viewBinding.itemDurationView.context,
-                    R.color.duration_background_color
+            androidx.core.view.ViewCompat.setBackgroundTintList(
+                viewBinding.itemDurationView,
+                android.content.res.ColorStateList.valueOf(
+                    ContextCompat.getColor(
+                        viewBinding.itemDurationView.context,
+                        R.color.duration_background_color
+                    )
                 )
             )
             viewBinding.itemDurationView.visibility = View.VISIBLE
@@ -122,10 +128,13 @@ data class StreamItem(
             }
         } else if (StreamTypeUtil.isLiveStream(stream.streamType)) {
             viewBinding.itemDurationView.setText(R.string.duration_live)
-            viewBinding.itemDurationView.setBackgroundColor(
-                ContextCompat.getColor(
-                    viewBinding.itemDurationView.context,
-                    R.color.live_duration_background_color
+            androidx.core.view.ViewCompat.setBackgroundTintList(
+                viewBinding.itemDurationView,
+                android.content.res.ColorStateList.valueOf(
+                    ContextCompat.getColor(
+                        viewBinding.itemDurationView.context,
+                        R.color.live_duration_background_color
+                    )
                 )
             )
             viewBinding.itemDurationView.visibility = View.VISIBLE

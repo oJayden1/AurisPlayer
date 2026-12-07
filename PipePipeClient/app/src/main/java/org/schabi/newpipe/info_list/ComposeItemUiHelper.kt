@@ -415,8 +415,12 @@ private fun ChannelListItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 5.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(0.75.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f), RoundedCornerShape(16.dp))
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         RemoteImage(
@@ -537,8 +541,8 @@ private fun OverlayBadge(
         lineHeight = 14.sp,
         modifier = modifier
             .padding(6.dp)
-            .background(backgroundColor, RoundedCornerShape(6.dp))
-            .padding(horizontal = 6.dp, vertical = 2.dp)
+            .background(backgroundColor, RoundedCornerShape(8.dp))
+            .padding(horizontal = 7.dp, vertical = 2.dp)
     )
 }
 
@@ -676,8 +680,12 @@ private fun StreamOrPlaylistListItem(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .padding(horizontal = 12.dp, vertical = 5.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(0.75.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f), RoundedCornerShape(16.dp))
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-            .padding(horizontal = 16.dp, vertical = 7.dp),
+            .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         ThumbnailBox(
@@ -685,7 +693,7 @@ private fun StreamOrPlaylistListItem(
             width = 132.dp,
             height = 74.dp,
             useAspectRatio = false,
-            rounded = 8.dp
+            rounded = 16.dp
         )
 
         Spacer(modifier = Modifier.width(14.dp))
@@ -749,23 +757,27 @@ private fun StreamOrPlaylistGridItem(
         Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 6.dp)
-            .clip(AurisComponentShapes.ShelfCard)
+            .clip(RoundedCornerShape(16.dp))
             .background(MaterialTheme.colorScheme.surface)
-            .border(0.75.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f), AurisComponentShapes.ShelfCard)
+            .border(0.75.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f), RoundedCornerShape(16.dp))
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
             .padding(bottom = 12.dp)
     } else {
         Modifier
             .fillMaxWidth()
+            .padding(6.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(0.75.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f), RoundedCornerShape(16.dp))
             .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-            .padding(horizontal = 8.dp, vertical = 8.dp)
+            .padding(bottom = 12.dp)
     }
 
     Column(modifier = modifier.then(cardModifier)) {
         ThumbnailBox(
             state = state,
             useAspectRatio = true,
-            rounded = 12.dp,
+            rounded = 16.dp,
             modifier = Modifier.fillMaxWidth()
         )
 

@@ -47,7 +47,12 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
+import androidx.core.graphics.Insets;
 import androidx.core.view.GravityCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -159,6 +164,8 @@ public class MainActivity extends AppCompatActivity {
         toolbarLayoutBinding = mainBinding.toolbarLayout;
         setContentView(mainBinding.getRoot());
 
+        setupEdgeToEdge();
+
         if (getSupportFragmentManager().getBackStackEntryCount() == 0) {
             initFragments();
         }
@@ -177,6 +184,42 @@ public class MainActivity extends AppCompatActivity {
         // Schedule worker for checking for new streams and creating corresponding notifications
         // if this is enabled by the user.
         NotificationWorker.initialize(this);
+    }
+
+    private void setupEdgeToEdge() {
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        getWindow().setStatusBarColor(android.graphics.Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(android.graphics.Color.TRANSPARENT);
+        final boolean isLight = ThemeHelper.isLightThemeSelected(this);
+        final WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        controller.setAppearanceLightStatusBars(isLight);
+        controller.setAppearanceLightNavigationBars(isLight);
+
+        final android.util.TypedValue tv = new android.util.TypedValue();
+        final int actionBarHeight = getTheme().resolveAttribute(
+                androidx.appcompat.R.attr.actionBarSize, tv, true)
+                ? android.util.TypedValue.complexToDimensionPixelSize(
+                        tv.data, getResources().getDisplayMetrics())
+                : 0;
+        ViewCompat.setOnApplyWindowInsetsListener(mainBinding.getRoot(), (v, windowInsets) -> {
+            final Insets systemBars = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars());
+            toolbarLayoutBinding.getRoot().setPadding(
+                    systemBars.left, systemBars.top, systemBars.right, 0);
+            mainBinding.selectionToolbar.getRoot().setPadding(
+                    systemBars.left, systemBars.top, systemBars.right, 0);
+
+            final ViewGroup.MarginLayoutParams fragmentParams =
+                    (ViewGroup.MarginLayoutParams) mainBinding.fragmentHolder.getLayoutParams();
+            fragmentParams.topMargin = systemBars.top + actionBarHeight;
+            fragmentParams.leftMargin = systemBars.left;
+            fragmentParams.rightMargin = systemBars.right;
+            mainBinding.fragmentHolder.setLayoutParams(fragmentParams);
+
+            mainBinding.fragmentPlayerHolder.setPadding(
+                    systemBars.left, 0, systemBars.right, systemBars.bottom);
+            return windowInsets;
+        });
     }
 
     @Override

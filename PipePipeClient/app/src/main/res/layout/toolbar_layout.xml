@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="?attr/windowBackground"
     android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
@@ -14,7 +15,9 @@
         android:elevation="0dp"
         android:gravity="center_vertical"
         android:minHeight="?attr/actionBarSize"
-        android:theme="@style/ContrastToolbarTheme">
+        android:theme="@style/ContrastToolbarTheme"
+        app:popupTheme="@style/AurisPopupMenu"
+        app:titleTextAppearance="@style/AurisToolbarTitle">
 
         <include
             android:id="@+id/toolbar_search_container"

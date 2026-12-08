@@ -1,0 +1,8 @@
+{
+  "setup_script": ".agents/setup.sh",
+  "env": {
+    "JAVA_HOME": "/home/antigravity/.jdks/jdk-25",
+    "ANDROID_HOME": "/opt/android-sdk",
+    "ANDROID_SDK_ROOT": "/opt/android-sdk"
+  }
+}

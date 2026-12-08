@@ -77,6 +77,19 @@ class MiniPlayerSheetController(
 
     val state: Int get() = behavior.state
 
+    private val aurisMiniPlayer = AurisMiniPlayerController(
+        composeView = overlay.aurisMiniPlayerCompose,
+        onExpand = { expand() },
+        onLongClick = { if (host.currentInfo != null) host.openUploaderChannel() },
+        onPlayPause = { host.onPlayPauseClicked() },
+        onQueue = {
+            if (host.player != null) {
+                activity.startActivity(NavigationHelper.getPlayQueueActivityIntent(activity))
+            }
+        },
+        onClose = { hide() },
+    )
+
     init {
         val restoredState = sanitizeSheetState(host.savedSheetState)
         host.savedSheetState = restoredState
@@ -116,19 +129,6 @@ class MiniPlayerSheetController(
             PlayerHelper.MinimizeGestureMode.MINIMIZE_GESTURE_FULLSCREEN_AND_NON_FULLSCREEN
         behavior.isDraggable = !inFullscreen || minimizeBySheet
     }
-
-    private val aurisMiniPlayer = AurisMiniPlayerController(
-        composeView = overlay.aurisMiniPlayerCompose,
-        onExpand = { expand() },
-        onLongClick = { if (host.currentInfo != null) host.openUploaderChannel() },
-        onPlayPause = { host.onPlayPauseClicked() },
-        onQueue = {
-            if (host.player != null) {
-                activity.startActivity(NavigationHelper.getPlayQueueActivityIntent(activity))
-            }
-        },
-        onClose = { hide() },
-    )
 
     fun updateOverlayData(title: String?, uploader: String?, thumbnailUrl: String?) {
         overlay.overlayTitleTextView.text = title.orEmpty()

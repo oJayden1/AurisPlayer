@@ -11,7 +11,8 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
-        android:padding="6dp"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="10dp"
         android:scrollbars="vertical"
         tools:itemCount="100"
         tools:listitem="@layout/feed_group_reorder_item" />
@@ -27,5 +28,14 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="end"
-        android:text="@string/ok" />
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginVertical="12dp"
+        android:background="@drawable/auris_action_pill_bg"
+        android:minHeight="40dp"
+        android:paddingHorizontal="22dp"
+        android:text="@string/ok"
+        android:textAllCaps="false"
+        android:textColor="?attr/colorAccent"
+        android:textSize="14sp"
+        android:textStyle="bold" />
 </LinearLayout>

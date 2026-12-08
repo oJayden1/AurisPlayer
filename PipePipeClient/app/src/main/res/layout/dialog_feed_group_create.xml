@@ -14,17 +14,20 @@
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/options_root"
             android:layout_width="match_parent"
-            android:layout_height="180dp"
+            android:layout_height="wrap_content"
+            android:minHeight="196dp"
             android:orientation="vertical"
-            android:padding="8dp"
+            android:padding="18dp"
             android:visibility="gone"
             tools:visibility="visible">
 
             <ImageButton
                 android:id="@+id/icon_preview"
-                android:layout_width="64dp"
-                android:layout_height="64dp"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
                 android:layout_gravity="center"
+                android:background="@drawable/auris_card_bg"
+                android:padding="12dp"
                 android:scaleType="centerInside"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
@@ -35,12 +38,11 @@
                 android:id="@+id/group_name_input_container"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
+                android:layout_marginStart="12dp"
                 android:gravity="center_vertical"
-                android:hint="@string/name"
-                android:paddingTop="6dp"
-                android:paddingBottom="6dp"
+                app:boxBackgroundMode="none"
                 app:errorEnabled="true"
+                app:hintEnabled="false"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/icon_preview"
                 app:layout_constraintTop_toTopOf="parent">
@@ -48,21 +50,30 @@
                 <org.schabi.newpipe.views.NewPipeEditText
                     android:id="@+id/group_name_input"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/auris_search_field_bg"
+                    android:hint="@string/name"
                     android:importantForAutofill="no"
                     android:inputType="textCapSentences"
                     android:maxLines="1"
+                    android:minHeight="48dp"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="10dp"
+                    android:textColor="?android:attr/textColorPrimary"
+                    android:textColorHint="?android:attr/textColorSecondary"
+                    android:textSize="15sp"
                     tools:ignore="LabelFor,UnusedAttribute" />
 
             </com.google.android.material.textfield.TextInputLayout>
-
 
             <org.schabi.newpipe.views.NewPipeTextView
                 android:id="@+id/selected_subscription_count_view"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="10dp"
                 android:textAppearance="@style/TextAppearance.AppCompat.Caption"
+                android:textColor="?android:attr/textColorSecondary"
+                android:textSize="13sp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/group_name_input_container"
@@ -73,11 +84,15 @@
                 style="@style/Widget.AppCompat.Button.Borderless"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:layout_marginEnd="8dp"
-                android:layout_marginBottom="4dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/auris_action_pill_bg"
+                android:minHeight="44dp"
+                android:paddingHorizontal="18dp"
                 android:text="@string/feed_group_dialog_select_subscriptions"
-                android:textAllCaps="true"
+                android:textAllCaps="false"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="14sp"
+                android:textStyle="bold"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -89,9 +104,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:clipToPadding="false"
-            android:padding="4dp"
-            android:paddingTop="16dp"
-            android:paddingBottom="16dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="16dp"
             android:visibility="gone"
             tools:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
             tools:listitem="@layout/picker_icon_item"
@@ -123,7 +137,7 @@
                         android:gravity="start|center_vertical"
                         android:text="@string/tab_subscriptions"
                         android:textColor="?android:attr/textColorPrimary"
-                        android:textSize="16sp"
+                        android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <org.schabi.newpipe.views.NewPipeTextView
@@ -131,7 +145,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="start|center_vertical"
-                        android:textColor="?android:attr/textColorPrimary"
+                        android:textColor="?android:attr/textColorSecondary"
                         android:textSize="12sp"
                         tools:text="1 selected" />
                 </LinearLayout>
@@ -148,7 +162,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clipToPadding="false"
-                android:padding="2dp"
+                android:padding="8dp"
                 tools:itemCount="200"
                 tools:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 tools:listitem="@layout/picker_subscription_item"
@@ -161,11 +175,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="start"
-            android:paddingLeft="?dialogPreferredPadding"
-            android:paddingTop="16dp"
-            android:paddingRight="?dialogPreferredPadding"
-            android:paddingBottom="16dp"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="18dp"
             android:text="@string/feed_group_dialog_delete_message"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="15sp"
             android:visibility="visible" />
     </FrameLayout>
 
@@ -179,18 +193,17 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:paddingLeft="12dp"
-        android:paddingTop="4dp"
-        android:paddingRight="12dp"
-        android:paddingBottom="4dp">
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp">
 
         <ImageButton
             android:id="@+id/delete_button"
             style="?buttonBarButtonStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
+            android:background="@drawable/auris_action_pill_bg"
             android:minWidth="0dp"
             android:scaleType="centerInside"
             android:visibility="gone"
@@ -203,8 +216,16 @@
             style="?buttonBarButtonStyle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
             android:layout_toStartOf="@+id/confirm_button"
-            android:text="@string/cancel" />
+            android:background="@drawable/auris_action_pill_bg"
+            android:minHeight="40dp"
+            android:paddingHorizontal="18dp"
+            android:text="@string/cancel"
+            android:textAllCaps="false"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
 
         <Button
             android:id="@+id/confirm_button"
@@ -212,6 +233,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
-            android:text="@string/create" />
+            android:background="@drawable/auris_action_pill_bg"
+            android:minHeight="40dp"
+            android:paddingHorizontal="20dp"
+            android:text="@string/create"
+            android:textAllCaps="false"
+            android:textColor="?attr/colorAccent"
+            android:textSize="14sp"
+            android:textStyle="bold" />
     </RelativeLayout>
 </LinearLayout>

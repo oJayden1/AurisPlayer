@@ -5,9 +5,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:clickable="false"
-    android:paddingLeft="@dimen/video_item_search_padding"
-    android:paddingTop="@dimen/video_item_search_padding"
-    android:paddingRight="@dimen/video_item_search_padding">
+    android:paddingHorizontal="20dp"
+    android:paddingTop="20dp"
+    android:paddingBottom="12dp">
 
     <org.schabi.newpipe.views.NewPipeTextView
         android:id="@+id/itemTitleView"
@@ -20,7 +20,9 @@
         android:scrollHorizontally="true"
         android:singleLine="true"
         android:textAppearance="?android:attr/textAppearanceLarge"
-        android:textSize="@dimen/channel_item_detail_title_text_size"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="19sp"
+        android:textStyle="bold"
         tools:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. " />
 
     <org.schabi.newpipe.views.NewPipeTextView
@@ -29,14 +31,15 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/itemTitleView"
         android:layout_alignParentStart="true"
-        android:layout_alignParentLeft="true"
+        android:layout_marginTop="4dp"
         android:ellipsize="marquee"
         android:fadingEdge="horizontal"
         android:marqueeRepeatLimit="marquee_forever"
         android:scrollHorizontally="true"
         android:singleLine="true"
         android:textAppearance="?android:attr/textAppearanceSmall"
-        android:textSize="@dimen/video_item_search_uploader_text_size"
+        android:textColor="?android:attr/textColorSecondary"
+        android:textSize="13sp"
         android:visibility="gone"
         tools:text="UPLOADER"
         tools:visibility="visible" />

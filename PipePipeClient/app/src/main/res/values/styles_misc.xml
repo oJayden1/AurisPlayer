@@ -11,8 +11,10 @@
 
     <!--File picker styles-->
     <style name="FilePickerThemeLight" parent="NNF_BaseTheme.Light">
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
         <item name="colorPrimary">@color/light_youtube_primary_color</item>
-        <item name="colorPrimaryDark">@color/light_youtube_dark_color</item>
+        <item name="colorPrimaryDark">@color/light_background_color</item>
         <item name="colorAccent">@color/light_settings_accent_color</item>
 
         <item name="actionColor">@color/white</item>
@@ -25,8 +27,10 @@
     </style>
 
     <style name="FilePickerThemeDark" parent="NNF_BaseTheme">
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
         <item name="colorPrimary">@color/dark_youtube_primary_color</item>
-        <item name="colorPrimaryDark">@color/dark_youtube_dark_color</item>
+        <item name="colorPrimaryDark">@color/dark_background_color</item>
         <item name="colorAccent">@color/dark_settings_accent_color</item>
 
         <item name="actionColor">@color/white</item>
@@ -39,15 +43,25 @@
     </style>
 
     <style name="FilePickerAlertDialogThemeLight" parent="Theme.AppCompat.DayNight.Dialog.Alert">
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
         <item name="colorPrimary">@color/light_youtube_primary_color</item>
-        <item name="colorPrimaryDark">@color/light_youtube_dark_color</item>
+        <item name="colorPrimaryDark">@color/light_background_color</item>
         <item name="colorAccent">@color/light_settings_accent_color</item>
+        <item name="card_item_background_color">@color/light_dialog_background_color</item>
+        <item name="border_color">@color/light_border_color</item>
+        <item name="android:windowBackground">@drawable/auris_dialog_bg</item>
     </style>
 
     <style name="FilePickerAlertDialogThemeDark" parent="Theme.AppCompat.DayNight.Dialog.Alert">
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
         <item name="colorPrimary">@color/dark_youtube_primary_color</item>
-        <item name="colorPrimaryDark">@color/dark_youtube_dark_color</item>
+        <item name="colorPrimaryDark">@color/dark_background_color</item>
         <item name="colorAccent">@color/dark_settings_accent_color</item>
+        <item name="card_item_background_color">@color/dark_dialog_background_color</item>
+        <item name="border_color">@color/dark_border_color</item>
+        <item name="android:windowBackground">@drawable/auris_dialog_bg</item>
     </style>
 
     <style name="PlayQueueItemTextTheme">
@@ -56,9 +70,13 @@
     </style>
 
     <style name="PlayQueueItemTitle" parent="TextAppearance.AppCompat.Large">
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
         <item name="android:textColor">@color/white</item>
     </style>
     <style name="PlayQueueItemSubtitle" parent="TextAppearance.AppCompat.Small">
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
         <item name="android:textColor">@color/white_secondary</item>
     </style>
 

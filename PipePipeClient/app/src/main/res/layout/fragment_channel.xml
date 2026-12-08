@@ -9,11 +9,15 @@
         android:id="@+id/tab_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/colorPrimary"
-        app:tabIndicatorColor="@color/white"
+        android:background="?attr/windowBackground"
+        app:elevation="0dp"
+        app:tabIndicatorColor="?attr/colorAccent"
+        app:tabIndicatorFullWidth="false"
+        app:tabIndicatorHeight="3dp"
         app:tabMode="scrollable"
-        app:tabRippleColor="@color/white"
-        app:tabTextColor="@color/white" />
+        app:tabRippleColor="?attr/colorControlHighlight"
+        app:tabSelectedTextColor="?android:attr/textColorPrimary"
+        app:tabTextColor="?android:attr/textColorSecondary" />
 
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/view_pager"
@@ -36,7 +40,8 @@
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
         android:orientation="vertical"
-        android:paddingTop="90dp"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="64dp"
         android:visibility="gone"
         tools:visibility="visible">
 
@@ -45,18 +50,22 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginBottom="10dp"
+            android:layout_marginBottom="12dp"
             android:fontFamily="monospace"
             android:text="(︶︹︺)"
-            android:textSize="35sp"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="34sp"
             tools:ignore="HardcodedText,UnusedAttribute" />
 
         <org.schabi.newpipe.views.NewPipeTextView
             android:id="@+id/error_content_not_supported"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
             android:text="@string/content_not_supported_new"
+            android:textColor="?android:attr/textColorSecondary"
             android:textSize="15sp"
             android:visibility="gone" />
 

@@ -197,7 +197,7 @@
                                 android:marqueeRepeatLimit="marquee_forever"
                                 android:scrollHorizontally="true"
                                 android:singleLine="true"
-                                android:textColor="@android:color/white"
+                                android:textColor="#CCFFFFFF"
                                 android:textSize="12sp"
                                 tools:text="The Video Artist  LONG very LONG very Long" />
 
@@ -206,21 +206,27 @@
                         <FrameLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_gravity="center_vertical"
                             android:layout_weight="1">
 
                             <org.schabi.newpipe.views.NewPipeTextView
                                 android:id="@+id/audioTrackTextView"
                                 android:layout_width="wrap_content"
-                                android:layout_height="35dp"
-                                android:layout_gravity="right"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="right|center_vertical"
                                 android:layout_marginEnd="8dp"
-                                android:background="?attr/selectableItemBackground"
+                                android:background="@drawable/auris_player_pill_bg"
                                 android:ellipsize="end"
                                 android:gravity="center"
                                 android:minWidth="0dp"
-                                android:padding="@dimen/player_main_buttons_padding"
+                                android:minHeight="30dp"
+                                android:paddingStart="10dp"
+                                android:paddingTop="4dp"
+                                android:paddingEnd="10dp"
+                                android:paddingBottom="4dp"
                                 android:singleLine="true"
                                 android:textColor="@android:color/white"
+                                android:textSize="12sp"
                                 android:textStyle="bold"
                                 android:visibility="gone"
                                 tools:ignore="HardcodedText,RtlHardcoded"
@@ -233,13 +239,19 @@
                     <org.schabi.newpipe.views.NewPipeTextView
                         android:id="@+id/qualityTextView"
                         android:layout_width="wrap_content"
-                        android:layout_height="35dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
                         android:layout_marginEnd="8dp"
-                        android:background="?attr/selectableItemBackground"
+                        android:background="@drawable/auris_player_pill_bg"
                         android:gravity="center"
                         android:minWidth="0dp"
-                        android:padding="@dimen/player_main_buttons_padding"
+                        android:minHeight="30dp"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
                         android:textColor="@android:color/white"
+                        android:textSize="12sp"
                         android:textStyle="bold"
                         tools:ignore="HardcodedText,RtlHardcoded"
                         tools:text="720p" />
@@ -247,13 +259,19 @@
                     <org.schabi.newpipe.views.NewPipeTextView
                         android:id="@+id/playbackSpeed"
                         android:layout_width="wrap_content"
-                        android:layout_height="35dp"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
                         android:layout_marginEnd="8dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:background="@drawable/auris_player_pill_bg"
                         android:gravity="center"
                         android:minWidth="0dp"
-                        android:padding="@dimen/player_main_buttons_padding"
+                        android:minHeight="30dp"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
                         android:textColor="@android:color/white"
+                        android:textSize="12sp"
                         android:textStyle="bold"
                         tools:ignore="RtlHardcoded,RtlSymmetry"
                         tools:text="1x" />
@@ -335,6 +353,7 @@
                     <FrameLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
                         android:layout_weight="3">
 
                         <org.schabi.newpipe.views.NewPipeTextView
@@ -342,14 +361,18 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="8dp"
-                            android:background="?attr/selectableItemBackground"
+                            android:background="@drawable/auris_player_pill_bg"
                             android:ellipsize="end"
-                            android:gravity="center|left"
+                            android:gravity="center"
                             android:lines="1"
-                            android:minWidth="50dp"
-                            android:minHeight="35dp"
-                            android:padding="@dimen/player_main_buttons_padding"
+                            android:minWidth="44dp"
+                            android:minHeight="30dp"
+                            android:paddingStart="10dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="4dp"
                             android:textColor="@android:color/white"
+                            android:textSize="12sp"
                             android:textStyle="bold"
                             tools:ignore="RelativeOverlap,RtlHardcoded"
                             tools:text="English" />
@@ -468,12 +491,14 @@
                         android:id="@+id/currentDisplaySeek"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="#60000000"
-                        android:paddingLeft="5dp"
-                        android:paddingRight="5dp"
-                        android:paddingBottom="2dp"
+                        android:background="@drawable/auris_player_pill_bg"
+                        android:letterSpacing="0.02"
+                        android:paddingStart="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="4dp"
                         android:textColor="@android:color/white"
-                        android:textSize="18sp"
+                        android:textSize="14sp"
                         android:textStyle="bold"
                         android:visibility="gone"
                         tools:ignore="RtlHardcoded"
@@ -498,20 +523,26 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_alignParentBottom="true"
-                android:gravity="center"
-                android:minHeight="40dp"
+                android:gravity="center_vertical"
+                android:minHeight="44dp"
                 android:orientation="horizontal"
                 android:paddingLeft="@dimen/player_main_controls_padding"
-                android:paddingRight="@dimen/player_main_controls_padding">
+                android:paddingRight="@dimen/player_main_controls_padding"
+                android:paddingBottom="6dp">
 
                 <org.schabi.newpipe.views.NewPipeTextView
                     android:id="@+id/playbackCurrentTime"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
+                    android:fontFamily="sans-serif-medium"
                     android:gravity="center"
+                    android:letterSpacing="0.02"
                     android:minHeight="30dp"
+                    android:paddingStart="2dp"
+                    android:paddingEnd="4dp"
                     android:text="-:--:--"
-                    android:textColor="@android:color/white"
+                    android:textColor="#EBFFFFFF"
+                    android:textSize="12sp"
                     tools:ignore="HardcodedText"
                     tools:text="1:06:29" />
 
@@ -522,9 +553,15 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginTop="2dp"
                     android:layout_weight="1"
+                    android:maxHeight="6dp"
+                    android:minHeight="6dp"
                     android:nextFocusDown="@id/screenRotationButton"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:progressDrawable="@drawable/auris_seekbar_track"
+                    android:splitTrack="false"
+                    android:thumb="@drawable/auris_seekbar_thumb"
                     tools:progress="25"
                     tools:secondaryProgress="50" />
 
@@ -532,9 +569,14 @@
                     android:id="@+id/playbackEndTime"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
+                    android:fontFamily="sans-serif-medium"
                     android:gravity="center"
+                    android:letterSpacing="0.02"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="2dp"
                     android:text="-:--:--"
-                    android:textColor="@android:color/white"
+                    android:textColor="#CCFFFFFF"
+                    android:textSize="12sp"
                     tools:ignore="HardcodedText"
                     tools:text="1:23:49" />
 
@@ -544,11 +586,14 @@
                     android:layout_height="match_parent"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:gravity="center"
-                    android:paddingLeft="4dp"
-                    android:paddingRight="4dp"
+                    android:letterSpacing="0.04"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp"
                     android:text="@string/duration_live"
                     android:textAllCaps="true"
                     android:textColor="@android:color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
                     android:visibility="gone"
                     tools:ignore="HardcodedText,RtlHardcoded,RtlSymmetry" />
 
@@ -851,9 +896,12 @@
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_alignParentLeft="true"
-                android:layout_marginLeft="10dp"
-                android:background="@drawable/background_rectangle_black_transparent"
-                android:padding="@dimen/player_main_buttons_padding">
+                android:layout_marginLeft="12dp"
+                android:background="@drawable/auris_player_pill_bg"
+                android:paddingStart="10dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="4dp">
 
                 <androidx.appcompat.widget.AppCompatImageButton
                     android:id="@+id/tooltipUnskipIcon"
@@ -862,8 +910,8 @@
                     app:tint="@color/white"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:scaleType="fitXY"
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
                     android:layout_centerVertical="true" />
 
                 <TextView
@@ -871,10 +919,12 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/sponsor_block_manual_unskip_button"
-                    android:paddingRight="5dp"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="2dp"
                     android:layout_toRightOf="@+id/tooltipUnskipIcon"
                     android:layout_centerVertical="true"
-                    android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
                     android:textColor="#FFFFFF" />
             </RelativeLayout>
 
@@ -885,10 +935,13 @@
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_alignParentRight="true"
-                android:layout_marginRight="10dp"
-                android:background="@drawable/background_rectangle_black_transparent"
+                android:layout_marginRight="12dp"
+                android:background="@drawable/auris_player_pill_bg"
                 android:visibility="gone"
-                android:padding="@dimen/player_main_buttons_padding">
+                android:paddingStart="10dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="4dp">
 
                 <androidx.appcompat.widget.AppCompatImageButton
                     android:id="@+id/tooltipSkipIcon"
@@ -897,8 +950,8 @@
                     app:tint="@color/white"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:scaleType="fitXY"
-                    android:layout_width="25dp"
-                    android:layout_height="25dp"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
                     android:layout_toRightOf="@+id/tooltipSkipText"
                     android:layout_centerVertical="true" />
 
@@ -907,9 +960,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/sponsor_block_manual_skip_button"
-                    android:paddingLeft="5dp"
+                    android:paddingStart="2dp"
+                    android:paddingEnd="4dp"
                     android:layout_centerVertical="true"
-                    android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
                     android:textColor="#FFFFFF" />
             </RelativeLayout>
 

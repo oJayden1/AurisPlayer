@@ -12,20 +12,47 @@
     </style>
 
     <!-- Base Theme -->
-    <style name="Base.V19" parent="Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Base.V19" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
         <item name="actionColor">@color/white</item>
         <item name="floatingActionButtonStyle">@style/FloatingActionButtonTheme</item>
         <item name="toolbarSearchColor">@color/white</item>
-        <item name="colorControlActivated">?attr/colorPrimary</item>
+        <item name="colorControlActivated">?attr/colorAccent</item>
+
+        <!-- Auris Material 3 Widget & Dialog Styles -->
+        <item name="alertDialogTheme">@style/AurisAlertDialogTheme</item>
+        <item name="materialAlertDialogTheme">@style/AurisMaterialAlertDialogTheme</item>
+        <item name="materialButtonStyle">@style/AurisButton</item>
+        <item name="materialSwitchStyle">@style/AurisMaterialSwitch</item>
+        <item name="switchStyle">@style/AurisSwitchCompat</item>
+        <item name="preferenceTheme">@style/AurisPreferenceTheme</item>
     </style>
     <style name="Base" parent="Base.V19"/>
 
     <!-- Light Theme -->
     <style name="Base.V19.LightTheme" parent="Base">
         <item name="colorPrimary">@color/light_youtube_primary_color</item>
+        <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryDark">@color/light_background_color</item>
         <item name="colorAccent">@color/light_settings_accent_color</item>
+        <item name="colorSecondary">@color/auris_accent_red</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/light_card_item_contrast_color</item>
+        <item name="colorOnSecondaryContainer">@color/black</item>
+        <item name="colorSurface">@color/light_background_color</item>
+        <item name="colorSurfaceContainer">@color/light_card_item_background_color</item>
+        <item name="colorSurfaceContainerHigh">@color/light_card_item_contrast_color</item>
+        <item name="colorSurfaceContainerHighest">@color/light_separator_color</item>
+        <item name="colorSurfaceVariant">@color/light_card_item_contrast_color</item>
         <item name="colorOnSurface">@color/black</item>
+        <item name="colorOnSurfaceVariant">@color/auris_light_text_secondary</item>
+        <item name="colorOutline">@color/light_border_color</item>
+        <item name="colorOutlineVariant">@color/light_card_item_contrast_color</item>
+        <item name="android:colorBackground">@color/light_background_color</item>
+        <item name="android:textColorPrimary">@color/black</item>
+        <item name="android:textColorSecondary">@color/auris_light_text_secondary</item>
+        <item name="android:textColorTertiary">@color/auris_light_text_secondary</item>
         <item name="android:windowBackground">@color/light_background_color</item>
         <item name="windowBackground">@color/light_background_color</item>
         <item name="android:statusBarColor">@color/light_background_color</item>
@@ -55,9 +82,23 @@
     <!-- Dark Theme -->
     <style name="Base.V19.DarkTheme" parent="Base">
         <item name="colorPrimary">@color/dark_youtube_primary_color</item>
+        <item name="colorOnPrimary">@color/white</item>
         <item name="colorPrimaryDark">@color/dark_background_color</item>
         <item name="colorAccent">@color/dark_settings_accent_color</item>
+        <item name="colorSecondary">@color/auris_accent_red</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/dark_card_item_background_color</item>
+        <item name="colorOnSecondaryContainer">@color/white</item>
+        <item name="colorSurface">@color/dark_background_color</item>
+        <item name="colorSurfaceContainer">@color/dark_card_item_background_color</item>
+        <item name="colorSurfaceContainerHigh">@color/dark_card_item_contrast_color</item>
+        <item name="colorSurfaceContainerHighest">@color/dark_card_item_contrast_color</item>
+        <item name="colorSurfaceVariant">@color/dark_card_item_background_color</item>
         <item name="colorOnSurface">@color/white</item>
+        <item name="colorOnSurfaceVariant">@color/auris_dark_text_secondary</item>
+        <item name="colorOutline">@color/dark_border_color</item>
+        <item name="colorOutlineVariant">@color/dark_card_item_background_color</item>
+        <item name="android:colorBackground">@color/dark_background_color</item>
         <item name="android:textColorPrimary">@color/white</item>
         <item name="android:textColorSecondary">@color/white_secondary</item>
         <item name="android:textColorTertiary">@color/white_secondary</item>
@@ -89,6 +130,15 @@
 
     <!-- Black Theme -->
     <style name="Base.V19.BlackTheme" parent="DarkTheme">
+        <item name="colorSurface">@color/black_background_color</item>
+        <item name="colorSurfaceContainer">@color/black_card_item_background_color</item>
+        <item name="colorSurfaceContainerHigh">@color/black_card_item_contrast_color</item>
+        <item name="colorSurfaceContainerHighest">@color/black_border_color</item>
+        <item name="colorSurfaceVariant">@color/black_card_item_contrast_color</item>
+        <item name="colorOutline">@color/black_border_color</item>
+        <item name="colorOutlineVariant">@color/black_card_item_contrast_color</item>
+        <item name="colorSecondaryContainer">@color/black_card_item_contrast_color</item>
+        <item name="android:colorBackground">@color/black_background_color</item>
         <item name="android:windowBackground">@color/black_background_color</item>
         <item name="windowBackground">@color/black_background_color</item>
         <item name="colorPrimaryDark">@color/black_background_color</item>
@@ -106,6 +156,110 @@
     <style name="Base.BlackTheme" parent="Base.V19.BlackTheme" />
     <style name="BlackTheme" parent="Base.BlackTheme"/>
 
+    <!-- Auris Material 3 Component Styles -->
+    <style name="AurisShapeAppearance.Dialog" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">26dp</item>
+    </style>
+
+    <style name="AurisShapeAppearance.BottomSheet" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">26dp</item>
+        <item name="cornerSizeTopRight">26dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
+
+    <style name="AurisAlertDialogTheme" parent="ThemeOverlay.Material3.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/auris_dialog_bg</item>
+        <item name="dialogCornerRadius">26dp</item>
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
+        <item name="buttonBarPositiveButtonStyle">@style/AurisDialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/AurisDialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/AurisDialogButton</item>
+    </style>
+
+    <style name="AurisMaterialAlertDialogStyle" parent="MaterialAlertDialog.Material3">
+        <item name="shapeAppearanceOverlay">@style/AurisShapeAppearance.Dialog</item>
+    </style>
+
+    <style name="AurisMaterialAlertDialogTheme" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/AurisMaterialAlertDialogStyle</item>
+        <item name="android:windowBackground">@drawable/auris_dialog_bg</item>
+        <item name="dialogCornerRadius">26dp</item>
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
+        <item name="buttonBarPositiveButtonStyle">@style/AurisDialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/AurisDialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/AurisDialogButton</item>
+    </style>
+
+    <style name="AurisButton" parent="Widget.Material3.Button">
+        <item name="cornerRadius">24dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:minHeight">44dp</item>
+    </style>
+
+    <style name="AurisDialogButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="cornerRadius">24dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
+        <item name="android:textColor">@color/auris_accent_red</item>
+    </style>
+
+    <style name="AurisSwitchThemeOverlay" parent="">
+        <item name="colorPrimary">@color/auris_accent_red</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorControlActivated">@color/auris_accent_red</item>
+    </style>
+
+    <style name="AurisMaterialSwitch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="materialThemeOverlay">@style/AurisSwitchThemeOverlay</item>
+    </style>
+
+    <style name="AurisSwitchCompat" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="android:theme">@style/AurisSwitchThemeOverlay</item>
+    </style>
+
+    <!-- Auris Preference Theme -->
+    <style name="AurisPreferenceTheme" parent="PreferenceThemeOverlay">
+        <item name="preferenceCategoryStyle">@style/AurisPreferenceCategory</item>
+        <item name="preferenceStyle">@style/AurisPreferenceItem</item>
+        <item name="dialogPreferenceStyle">@style/AurisDialogPreference</item>
+        <item name="dropdownPreferenceStyle">@style/AurisDropDownPreference</item>
+        <item name="switchPreferenceCompatStyle">@style/AurisSwitchPreferenceCompat</item>
+    </style>
+
+    <style name="AurisPreferenceCategory" parent="Preference.Category.Material">
+        <item name="android:layout">@layout/auris_preference_category</item>
+        <item name="layout">@layout/auris_preference_category</item>
+    </style>
+
+    <style name="AurisPreferenceItem" parent="Preference.Material">
+        <item name="android:layout">@layout/auris_preference_item</item>
+        <item name="layout">@layout/auris_preference_item</item>
+    </style>
+
+    <style name="AurisDialogPreference" parent="Preference.DialogPreference.Material">
+        <item name="android:layout">@layout/auris_preference_item</item>
+        <item name="layout">@layout/auris_preference_item</item>
+    </style>
+
+    <style name="AurisDropDownPreference" parent="Preference.DropDown.Material">
+        <item name="android:layout">@layout/auris_preference_item</item>
+        <item name="layout">@layout/auris_preference_item</item>
+    </style>
+
+    <style name="AurisSwitchPreferenceCompat" parent="Preference.SwitchPreferenceCompat.Material">
+        <item name="android:layout">@layout/auris_preference_switch</item>
+        <item name="layout">@layout/auris_preference_switch</item>
+    </style>
+
     <style name="AurisPopupMenu" parent="Widget.AppCompat.PopupMenu.Overflow">
         <item name="android:popupBackground">@drawable/auris_popup_menu_bg</item>
         <item name="android:popupElevation">8dp</item>
@@ -113,42 +267,72 @@
     </style>
 
     <style name="AurisToolbarTitle" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
         <item name="android:textSize">20sp</item>
         <item name="android:textStyle">bold</item>
         <item name="android:letterSpacing">-0.02</item>
     </style>
 
     <!-- Dialogs -->
-    <style name="LightDialogTheme" parent="Theme.AppCompat.DayNight.Dialog">
+    <style name="LightDialogTheme" parent="Theme.Material3.Light.Dialog">
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
         <item name="colorPrimary">@color/light_youtube_primary_color</item>
         <item name="colorPrimaryDark">@color/light_youtube_primary_color</item>
-        <item name="colorAccent">@color/light_youtube_accent_color</item>
-        <item name="android:windowBackground">@color/light_dialog_background_color</item>
+        <item name="colorAccent">@color/light_settings_accent_color</item>
+        <item name="colorSurface">@color/light_dialog_background_color</item>
+        <item name="colorOnSurface">@color/black</item>
+        <item name="card_item_background_color">@color/light_dialog_background_color</item>
+        <item name="border_color">@color/light_border_color</item>
+        <item name="android:windowBackground">@drawable/auris_dialog_bg</item>
         <item name="windowBackground">@color/light_dialog_background_color</item>
+        <item name="materialButtonStyle">@style/AurisButton</item>
     </style>
 
-    <style name="DarkDialogTheme" parent="Theme.AppCompat.DayNight.Dialog">
+    <style name="DarkDialogTheme" parent="Theme.Material3.Dark.Dialog">
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
         <item name="colorPrimary">@color/dark_youtube_primary_color</item>
         <item name="colorPrimaryDark">@color/dark_youtube_primary_color</item>
-        <item name="colorAccent">@color/dark_youtube_accent_color</item>
-        <item name="android:windowBackground">@color/dark_dialog_background_color</item>
+        <item name="colorAccent">@color/dark_settings_accent_color</item>
+        <item name="colorSurface">@color/dark_dialog_background_color</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="card_item_background_color">@color/dark_dialog_background_color</item>
+        <item name="border_color">@color/dark_border_color</item>
+        <item name="android:windowBackground">@drawable/auris_dialog_bg</item>
         <item name="windowBackground">@color/dark_dialog_background_color</item>
+        <item name="materialButtonStyle">@style/AurisButton</item>
     </style>
 
-    <style name="LightDialogMinWidthTheme" parent="Theme.AppCompat.DayNight.Dialog.MinWidth">
+    <style name="LightDialogMinWidthTheme" parent="Theme.Material3.Light.Dialog.MinWidth">
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
         <item name="colorPrimary">@color/light_youtube_primary_color</item>
         <item name="colorPrimaryDark">@color/light_youtube_primary_color</item>
-        <item name="colorAccent">@color/light_youtube_accent_color</item>
-        <item name="android:windowBackground">@color/light_dialog_background_color</item>
+        <item name="colorAccent">@color/light_settings_accent_color</item>
+        <item name="colorSurface">@color/light_dialog_background_color</item>
+        <item name="colorOnSurface">@color/black</item>
+        <item name="card_item_background_color">@color/light_dialog_background_color</item>
+        <item name="border_color">@color/light_border_color</item>
+        <item name="android:windowBackground">@drawable/auris_dialog_bg</item>
         <item name="windowBackground">@color/light_dialog_background_color</item>
+        <item name="materialButtonStyle">@style/AurisButton</item>
     </style>
 
-    <style name="DarkDialogMinWidthTheme" parent="Theme.AppCompat.DayNight.Dialog.MinWidth">
+    <style name="DarkDialogMinWidthTheme" parent="Theme.Material3.Dark.Dialog.MinWidth">
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
         <item name="colorPrimary">@color/dark_youtube_primary_color</item>
         <item name="colorPrimaryDark">@color/dark_youtube_primary_color</item>
-        <item name="colorAccent">@color/dark_youtube_accent_color</item>
-        <item name="android:windowBackground">@color/dark_dialog_background_color</item>
+        <item name="colorAccent">@color/dark_settings_accent_color</item>
+        <item name="colorSurface">@color/dark_dialog_background_color</item>
+        <item name="colorOnSurface">@color/white</item>
+        <item name="card_item_background_color">@color/dark_dialog_background_color</item>
+        <item name="border_color">@color/dark_border_color</item>
+        <item name="android:windowBackground">@drawable/auris_dialog_bg</item>
         <item name="windowBackground">@color/dark_dialog_background_color</item>
+        <item name="materialButtonStyle">@style/AurisButton</item>
     </style>
 
     <!-- Settings -->
@@ -180,27 +364,50 @@
         <item name="android:windowAnimationStyle">@null</item>
     </style>
 
+    <!-- Bottom Sheets -->
+    <style name="AurisModalBottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="android:background">@drawable/auris_sheet_bg</item>
+        <item name="shapeAppearanceOverlay">@style/AurisShapeAppearance.BottomSheet</item>
+    </style>
 
-    <style name="BottomSheetDialogTheme.Light.V19" parent="Theme.Design.Light.BottomSheetDialog">
+    <style name="BottomSheetDialogTheme.Light.V19" parent="Theme.Material3.Light.BottomSheetDialog">
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
         <item name="android:windowIsFloating">false</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
-        <item name="android:navigationBarColor">@android:color/white</item>
+        <item name="android:navigationBarColor">@color/light_card_item_background_color</item>
+        <item name="card_item_background_color">@color/light_card_item_background_color</item>
+        <item name="border_color">@color/light_border_color</item>
+        <item name="colorSurface">@color/light_card_item_background_color</item>
+        <item name="colorSurfaceContainerLow">@color/light_card_item_background_color</item>
+        <item name="bottomSheetStyle">@style/AurisModalBottomSheet</item>
     </style>
     <style name="BottomSheetDialogTheme.Light.Base" parent="BottomSheetDialogTheme.Light.V19"/>
 
-    <style name="BottomSheetDialogTheme.Dark.V19" parent="Theme.Design.BottomSheetDialog">
+    <style name="BottomSheetDialogTheme.Dark.V19" parent="Theme.Material3.Dark.BottomSheetDialog">
+        <item name="android:fontFamily">@font/auris_sans</item>
+        <item name="fontFamily">@font/auris_sans</item>
         <item name="android:windowIsFloating">false</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@color/dark_bottom_sheet_color</item>
+        <item name="card_item_background_color">@color/dark_bottom_sheet_color</item>
+        <item name="border_color">@color/dark_border_color</item>
+        <item name="colorSurface">@color/dark_bottom_sheet_color</item>
+        <item name="colorSurfaceContainerLow">@color/dark_bottom_sheet_color</item>
+        <item name="bottomSheetStyle">@style/AurisModalBottomSheet</item>
     </style>
     <style name="BottomSheetDialogTheme.Dark.Base" parent="BottomSheetDialogTheme.Dark.V19"/>
 
     <style name="BottomSheetDialogTheme.Black" parent="BottomSheetDialogTheme.Dark.Base">
-        <item name="android:navigationBarColor">#121212</item>
+        <item name="android:navigationBarColor">@color/black_bottom_sheet_color</item>
+        <item name="card_item_background_color">@color/black_bottom_sheet_color</item>
+        <item name="border_color">@color/black_border_color</item>
+        <item name="colorSurface">@color/black_bottom_sheet_color</item>
+        <item name="colorSurfaceContainerLow">@color/black_bottom_sheet_color</item>
         <item name="bottomSheetStyle">@style/BottomSheetStyle.Black</item>
     </style>
-    <style name="BottomSheetStyle.Black" parent="Widget.Design.BottomSheet.Modal">
-        <item name="android:background">@color/black_bottom_sheet_color</item>
+    <style name="BottomSheetStyle.Black" parent="AurisModalBottomSheet">
+        <item name="android:background">@drawable/auris_sheet_bg</item>
     </style>
 
 </resources>

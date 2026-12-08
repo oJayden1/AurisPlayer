@@ -12,18 +12,21 @@
         android:id="@+id/appbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:theme="@style/ThemeOverlay.AppCompat.DayNight.ActionBar"
-        app:popupTheme="@style/ThemeOverlay.AppCompat.DayNight.ActionBar">
+        android:background="?attr/windowBackground"
+        app:elevation="0dp">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:layout_weight="1"
-            android:background="?attr/colorPrimary"
-            android:theme="@style/ToolbarTheme"
+            android:background="?attr/windowBackground"
+            android:elevation="0dp"
+            android:theme="@style/ContrastToolbarTheme"
             app:layout_scrollFlags="scroll|enterAlways"
-            app:title="@string/app_name" />
+            app:popupTheme="@style/AurisPopupMenu"
+            app:title="@string/app_name"
+            app:titleTextAppearance="@style/AurisToolbarTitle" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -33,27 +36,27 @@
         android:layout_height="match_parent"
         android:layout_above="@id/metadata"
         android:layout_below="@id/appbar"
+        android:clipToPadding="false"
+        android:paddingVertical="6dp"
         android:scrollbars="vertical"
         app:layoutManager="LinearLayoutManager"
-        tools:viewBindingType="org.schabi.newpipe.views.ItemDragRecyclerView"
-        tools:listitem="@layout/play_queue_item" />
+        tools:listitem="@layout/play_queue_item"
+        tools:viewBindingType="org.schabi.newpipe.views.ItemDragRecyclerView" />
 
     <org.schabi.newpipe.views.NewPipeTextView
         android:id="@+id/seek_display"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
         android:layout_above="@id/metadata"
-        android:background="#c0000000"
-        android:paddingLeft="30dp"
-        android:paddingTop="5dp"
-        android:paddingRight="30dp"
-        android:paddingBottom="5dp"
+        android:layout_centerInParent="true"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/auris_duration_pill_bg"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="8dp"
         android:textColor="@android:color/white"
-        android:textSize="22sp"
+        android:textSize="20sp"
         android:textStyle="bold"
         android:visibility="gone"
-        tools:ignore="RtlHardcoded"
         tools:text="1:06:29"
         tools:visibility="visible" />
 
@@ -62,12 +65,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_above="@id/progress_bar"
-        android:background="?attr/selectableItemBackground"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="4dp"
+        android:background="@drawable/auris_card_bg"
         android:clickable="true"
         android:focusable="true"
         android:orientation="vertical"
-        android:padding="8dp"
-        tools:ignore="RtlHardcoded,RtlSymmetry">
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="10dp">
 
         <org.schabi.newpipe.views.NewPipeTextView
             android:id="@+id/song_name"
@@ -79,20 +85,24 @@
             android:scrollHorizontally="true"
             android:singleLine="true"
             android:textAppearance="?android:attr/textAppearanceLarge"
-            android:textSize="14sp"
-            tools:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis nec aliquam augue, eget cursus est. Ut id tristique enim, ut scelerisque tellus. Sed ultricies ipsum non mauris ultricies, commodo malesuada velit porta." />
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            tools:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit." />
 
         <org.schabi.newpipe.views.NewPipeTextView
             android:id="@+id/artist_name"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
             android:ellipsize="marquee"
             android:fadingEdge="horizontal"
             android:marqueeRepeatLimit="marquee_forever"
             android:scrollHorizontally="true"
             android:singleLine="true"
             android:textAppearance="?android:attr/textAppearanceMedium"
-            android:textSize="12sp"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12.5sp"
             tools:text="Duis posuere arcu condimentum lobortis mattis." />
     </LinearLayout>
 
@@ -100,22 +110,24 @@
         android:id="@+id/progress_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_above="@+id/playback_controls"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingLeft="12dp"
-        android:paddingRight="12dp"
-        android:layout_above="@+id/playback_controls">
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="4dp">
 
         <org.schabi.newpipe.views.NewPipeTextView
             android:id="@+id/current_time"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:gravity="center"
-            android:minHeight="40dp"
+            android:minHeight="36dp"
             android:text="-:--:--"
-            android:textColor="?attr/colorAccent"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12sp"
+            android:textStyle="bold"
             tools:ignore="HardcodedText"
             tools:text="1:06:29" />
-
 
         <org.schabi.newpipe.views.FocusAwareSeekBar
             android:id="@+id/seek_bar"
@@ -136,21 +148,26 @@
             android:layout_height="match_parent"
             android:gravity="center"
             android:text="-:--:--"
-            android:textColor="?attr/colorAccent"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12sp"
+            android:textStyle="bold"
             tools:ignore="HardcodedText"
             tools:text="1:23:49" />
 
         <org.schabi.newpipe.views.NewPipeTextView
             android:id="@+id/live_sync"
             android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:background="?attr/selectableItemBackground"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/auris_action_pill_bg"
             android:gravity="center"
-            android:paddingLeft="4dp"
-            android:paddingRight="4dp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="3dp"
             android:text="@string/duration_live"
             android:textAllCaps="true"
             android:textColor="?attr/colorAccent"
+            android:textSize="11sp"
+            android:textStyle="bold"
             android:visibility="gone" />
     </LinearLayout>
 
@@ -158,37 +175,39 @@
         android:id="@+id/playback_controls"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:layout_alignParentBottom="true"
-        android:layout_marginBottom="12dp"
+        android:layout_marginBottom="14dp"
+        android:orientation="horizontal"
+        android:paddingVertical="6dp"
         tools:ignore="RtlHardcoded">
 
         <ImageButton
             android:id="@+id/control_repeat"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
             android:layout_centerVertical="true"
-            android:layout_marginLeft="5dp"
-            android:layout_marginRight="5dp"
+            android:layout_marginHorizontal="6dp"
             android:layout_toLeftOf="@+id/control_backward"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
-            android:scaleType="fitXY"
+            android:padding="4dp"
+            android:scaleType="fitCenter"
             android:tint="?attr/colorAccent"
             app:srcCompat="@drawable/ic_repeat"
             tools:ignore="ContentDescription" />
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/control_backward"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:layout_centerVertical="true"
-            android:layout_marginLeft="5dp"
+            android:layout_marginLeft="6dp"
             android:layout_toLeftOf="@+id/control_fast_rewind"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
+            android:padding="4dp"
             android:scaleType="fitCenter"
             android:tint="?attr/colorAccent"
             app:srcCompat="@drawable/ic_previous"
@@ -196,29 +215,29 @@
 
         <ImageButton
             android:id="@+id/control_fast_rewind"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
             android:layout_centerVertical="true"
-            android:layout_marginLeft="5dp"
+            android:layout_marginLeft="6dp"
             android:layout_toLeftOf="@id/control_play_pause"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
+            android:padding="4dp"
             android:scaleType="fitCenter"
             android:src="@drawable/exo_controls_rewind"
             android:tint="?attr/colorAccent" />
 
         <ImageButton
             android:id="@+id/control_play_pause"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:layout_centerHorizontal="true"
-            android:layout_centerVertical="true"
-            android:layout_marginLeft="5dp"
-            android:layout_marginRight="5dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
+            android:layout_centerInParent="true"
+            android:layout_marginHorizontal="8dp"
+            android:background="@drawable/auris_action_pill_bg"
             android:clickable="true"
             android:focusable="true"
+            android:padding="11dp"
             android:scaleType="fitCenter"
             android:tint="?attr/colorAccent"
             app:srcCompat="@drawable/ic_pause"
@@ -227,47 +246,45 @@
         <ProgressBar
             android:id="@+id/control_progress_bar"
             style="?android:attr/progressBarStyleLargeInverse"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
+            android:layout_width="54dp"
+            android:layout_height="54dp"
             android:layout_centerInParent="true"
-            android:layout_centerHorizontal="true"
-            android:layout_centerVertical="true"
-            android:layout_marginLeft="5dp"
-            android:layout_marginRight="5dp"
+            android:layout_marginHorizontal="8dp"
             android:background="#00000000"
             android:clickable="false"
             android:indeterminate="true"
-            android:padding="2dp"
+            android:padding="6dp"
             android:scaleType="fitCenter"
             android:tint="?attr/colorAccent"
             android:visibility="invisible"
             tools:visibility="visible" />
 
-
         <ImageButton
             android:id="@+id/control_fast_forward"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
             android:layout_centerVertical="true"
-            android:layout_marginRight="5dp"
+            android:layout_marginRight="6dp"
             android:layout_toRightOf="@id/control_play_pause"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
+            android:padding="4dp"
             android:scaleType="fitCenter"
             android:src="@drawable/exo_controls_fastforward"
             android:tint="?attr/colorAccent" />
 
         <androidx.appcompat.widget.AppCompatImageButton
             android:id="@+id/control_forward"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:layout_centerVertical="true"
-            android:layout_marginRight="5dp"
+            android:layout_marginRight="6dp"
             android:layout_toRightOf="@+id/control_fast_forward"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
+            android:padding="4dp"
             android:scaleType="fitCenter"
             android:tint="?attr/colorAccent"
             app:srcCompat="@drawable/ic_next"
@@ -275,16 +292,16 @@
 
         <ImageButton
             android:id="@+id/control_shuffle"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
             android:layout_centerVertical="true"
-            android:layout_marginLeft="5dp"
-            android:layout_marginRight="5dp"
+            android:layout_marginHorizontal="6dp"
             android:layout_toRightOf="@+id/control_forward"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
             android:focusable="true"
-            android:scaleType="fitXY"
+            android:padding="4dp"
+            android:scaleType="fitCenter"
             android:tint="?attr/colorAccent"
             app:srcCompat="@drawable/ic_shuffle"
             tools:ignore="ContentDescription" />

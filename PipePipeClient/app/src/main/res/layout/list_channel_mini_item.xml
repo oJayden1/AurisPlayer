@@ -5,35 +5,38 @@
     android:id="@+id/itemRoot"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginVertical="4dp"
+    android:background="@drawable/auris_card_bg"
     android:clickable="true"
     android:focusable="true"
-    android:padding="@dimen/video_item_search_padding">
+    android:paddingHorizontal="14dp"
+    android:paddingVertical="10dp">
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/itemThumbnailView"
-        android:layout_width="42dp"
-        android:layout_height="42dp"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_alignParentStart="true"
         android:layout_centerVertical="true"
-        android:layout_marginStart="3dp"
-        android:layout_marginRight="15dp"
+        android:layout_marginEnd="14dp"
+        android:scaleType="centerCrop"
         android:src="@drawable/buddy_channel_item"
-        app:shapeAppearance="@style/CircularImageView"
-        tools:ignore="RtlHardcoded" />
+        app:shapeAppearance="@style/CircularImageView" />
 
     <TextView
         android:id="@+id/itemTitleView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
-        android:layout_marginTop="3dp"
-        android:layout_marginBottom="2dp"
-        android:layout_toRightOf="@+id/itemThumbnailView"
+        android:layout_marginTop="2dp"
+        android:layout_toEndOf="@+id/itemThumbnailView"
         android:ellipsize="end"
         android:lines="1"
         android:textAppearance="?android:attr/textAppearanceLarge"
-        android:textSize="@dimen/video_item_search_title_text_size"
-        tools:ignore="RtlHardcoded"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="15sp"
+        android:textStyle="bold"
         tools:text="Channel Title, Lorem ipsum" />
 
     <TextView
@@ -41,10 +44,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@+id/itemTitleView"
-        android:layout_toRightOf="@+id/itemThumbnailView"
+        android:layout_marginTop="2dp"
+        android:layout_toEndOf="@+id/itemThumbnailView"
+        android:ellipsize="end"
         android:lines="1"
         android:textAppearance="?android:attr/textAppearanceSmall"
-        android:textSize="@dimen/video_item_search_upload_date_text_size"
-        tools:ignore="RtlHardcoded"
+        android:textColor="?android:attr/textColorSecondary"
+        android:textSize="12.5sp"
         tools:text="10M subscribers" />
 </RelativeLayout>

@@ -1,38 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="12dp">
 
     <RelativeLayout
         android:id="@+id/newPlaylist"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/selectableItemBackground"
+        android:background="@drawable/auris_action_pill_bg"
         android:clickable="true"
-        android:focusable="true">
+        android:focusable="true"
+        android:minHeight="52dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp">
 
         <ImageView
             android:id="@+id/newPlaylistIcon"
-            android:layout_width="48dp"
-            android:layout_height="28dp"
-            android:layout_alignParentLeft="true"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
-            android:layout_marginLeft="12dp"
-            android:layout_marginRight="12dp"
+            android:layout_marginEnd="14dp"
             app:srcCompat="@drawable/ic_playlist_add"
-            tools:ignore="ContentDescription,RtlHardcoded" />
+            app:tint="?attr/colorAccent"
+            tools:ignore="ContentDescription" />
 
         <org.schabi.newpipe.views.NewPipeTextView
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_toRightOf="@+id/newPlaylistIcon"
-            android:gravity="left|center"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toEndOf="@+id/newPlaylistIcon"
+            android:gravity="start|center_vertical"
             android:text="@string/create_playlist"
             android:textAppearance="?android:attr/textAppearanceLarge"
+            android:textColor="?android:attr/textColorPrimary"
             android:textSize="15sp"
-            android:textStyle="bold"
-            tools:ignore="RtlHardcoded" />
+            android:textStyle="bold" />
     </RelativeLayout>
 
     <org.schabi.newpipe.views.NewPipeTextView
@@ -40,11 +47,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/newPlaylist"
-        android:layout_marginHorizontal="@dimen/video_item_search_padding"
-        android:layout_marginBottom="@dimen/video_item_search_padding"
+        android:layout_marginHorizontal="4dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="4dp"
         android:gravity="center"
         android:text="@string/duplicate_in_playlist"
         android:textAppearance="?android:attr/textAppearanceMedium"
+        android:textColor="?android:attr/textColorSecondary"
         android:textSize="13sp"
         android:visibility="gone"
         tools:text="@tools:sample/lorem[20]"
@@ -55,15 +64,17 @@
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_below="@+id/playlist_duplicate"
-        android:layout_marginLeft="@dimen/video_item_search_padding"
-        android:layout_marginRight="@dimen/video_item_search_padding"
+        android:layout_marginVertical="10dp"
         android:background="?attr/separator_color" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/playlist_list"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/separator"
+        android:clipToPadding="false"
+        android:paddingTop="4dp"
+        android:paddingBottom="8dp"
         android:scrollbars="vertical"
         android:visibility="gone"
         tools:listitem="@layout/list_playlist_mini_item"

@@ -4,7 +4,11 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/contrast_background_color">
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="6dp"
+    android:background="@drawable/auris_card_bg"
+    android:padding="14dp">
 
     <org.schabi.newpipe.views.NewPipeTextView
         android:id="@+id/playlist_title_view"
@@ -12,55 +16,52 @@
         android:layout_height="wrap_content"
         android:ellipsize="end"
         android:maxLines="2"
-        android:paddingHorizontal="@dimen/video_item_search_padding"
-        android:paddingTop="@dimen/video_item_search_padding"
         android:textAppearance="?android:attr/textAppearanceLarge"
-        android:textSize="@dimen/playlist_detail_title_text_size"
-        tools:text="Mix musics #23 title Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc tristique vitae sem vitae blanditLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsumLorem ipsum" />
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="19sp"
+        android:textStyle="bold"
+        tools:text="Mix musics #23 title Lorem ipsum dolor sit amet, consectetur adipiscing elit." />
 
     <RelativeLayout
         android:id="@+id/playlist_meta"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/playlist_title_view"
-        android:paddingHorizontal="@dimen/video_item_search_padding"
-        android:paddingTop="6dp">
+        android:paddingTop="10dp">
 
         <RelativeLayout
             android:id="@+id/uploader_layout"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/playlist_detail_uploader_layout_height"
+            android:layout_alignParentStart="true"
             android:layout_toStartOf="@+id/playlist_stream_count"
-            android:layout_toLeftOf="@+id/playlist_stream_count"
             android:background="?attr/selectableItemBackground"
-            android:gravity="left|center_vertical"
+            android:gravity="start|center_vertical"
             android:visibility="gone"
-            tools:ignore="RtlHardcoded"
             tools:visibility="visible">
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/uploader_avatar_view"
                 android:layout_width="@dimen/playlist_detail_uploader_image_size"
                 android:layout_height="@dimen/playlist_detail_uploader_image_size"
-                android:layout_alignParentLeft="true"
+                android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
-                android:padding="0.7dp"
+                android:scaleType="centerCrop"
                 android:src="@drawable/buddy"
-                app:shapeAppearance="@style/CircularImageView"
-                app:strokeColor="#ffffff"
-                app:strokeWidth="1dp" />
+                app:shapeAppearance="@style/CircularImageView" />
 
             <org.schabi.newpipe.views.NewPipeTextView
                 android:id="@+id/uploader_name"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_toRightOf="@+id/uploader_avatar_view"
+                android:layout_toEndOf="@+id/uploader_avatar_view"
                 android:ellipsize="end"
-                android:gravity="left|center_vertical"
+                android:gravity="start|center_vertical"
                 android:maxLines="1"
-                android:paddingHorizontal="6dp"
-                android:textSize="@dimen/playlist_detail_subtext_size"
-                tools:ignore="RtlHardcoded"
+                android:paddingHorizontal="8dp"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="13.5sp"
+                android:textStyle="bold"
                 tools:text="Typical uploader name" />
         </RelativeLayout>
 
@@ -70,20 +71,21 @@
             android:layout_height="wrap_content"
             android:layout_alignTop="@+id/uploader_layout"
             android:layout_alignBottom="@+id/uploader_layout"
-            android:layout_alignParentRight="true"
-            android:layout_marginLeft="6dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginStart="8dp"
             android:ellipsize="end"
-            android:gravity="right|center_vertical"
+            android:gravity="end|center_vertical"
             android:maxLines="1"
-            android:textSize="@dimen/playlist_detail_subtext_size"
-            tools:ignore="RtlHardcoded"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="12.5sp"
             tools:text="234 videos" />
     </RelativeLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/playlist_meta">
+        android:layout_below="@id/playlist_meta"
+        android:layout_marginTop="8dp">
 
         <include
             android:id="@+id/playlist_control"
